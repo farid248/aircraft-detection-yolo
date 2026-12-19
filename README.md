@@ -1,9 +1,10 @@
 # Aircraft Detection in Satellite Imagery — YOLOv8
 
 Fine-tuned **YOLOv8n** detector for aircraft in high-resolution satellite
-imagery (Pléiades, ~50 cm/px), with a **leakage-free tiling pipeline** for
-2560×2560 tiles, tiled sliding-window inference for arbitrary image sizes,
-and honest held-out test metrics.
+imagery (Pléiades, ~50 cm/px). The repo ships a tiling pipeline for
+2560×2560 tiles that keeps the splits leak-free, tiled sliding-window
+inference for arbitrary image sizes, and held-out test metrics on airports
+the model never saw.
 
 - **Dataset**: Airbus Aircraft Detection sample — 103 Pléiades tiles of
   airports worldwide, 3,425 aircraft annotations (CC BY-NC-SA 4.0, fetched
@@ -29,7 +30,7 @@ dataset (airports never seen in training) — 21–61 detections per airport,
 visualisations in [`results/extras/`](results/extras). Sample tile predictions
 in [`results/predictions/`](results/predictions).
 
-## The interesting part: the tiling pipeline
+## The tiling pipeline (the part that matters)
 
 Aircraft occupy ~1% of a 2560×2560 satellite tile, so training on full tiles
 is wasteful and detection quality collapses. The standard trick is tiling —
